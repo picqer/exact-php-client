@@ -9,11 +9,12 @@ use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
 use Picqer\Financials\Exact\Connection;
 use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\ResponseInterface;
 
 trait MocksExactConnection
 {
     /**
-     * @var array<int, array{request: RequestInterface}>
+     * @var array<int, array{request: RequestInterface, response: ResponseInterface|null, error: mixed, options: array<mixed>}>
      */
     protected array $requestHistory = [];
 
