@@ -30,6 +30,7 @@ namespace Picqer\Financials\Exact;
  * @property string $ExternalLinkReference Reference of ExternalLink
  * @property float $GAccountAmountFC A positive value of the amount indicates that the amount is to be paid by the customer to your G bank account.In case of a credit invoice the amount should have negative value when retrieved or posted to Exact.
  * @property int $InvoiceNumber Assigned at entry or at printing depending on setting. The number assigned is based on the freenumbers as defined for the Journal. When printing the field InvoiceNumber is copied to the fields EntryNumber and InvoiceNumber of the sales entry
+ * @property string $InvoiceStatusInformation Detailed information on the status of the sales invoice in case of collaboration with 3rd parties like Peppol
  * @property bool $IsExtraDuty Indicates whether the invoice has extra duty
  * @property string $Journal The journal code. Every invoice should be linked to a sales journal
  * @property string $JournalDescription Description of Journal
@@ -91,6 +92,7 @@ class SalesEntry extends Model
         'ExternalLinkReference',
         'GAccountAmountFC',
         'InvoiceNumber',
+        'InvoiceStatusInformation',
         'IsExtraDuty',
         'Journal',
         'JournalDescription',
