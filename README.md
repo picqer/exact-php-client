@@ -34,7 +34,7 @@ Created and maintained by [Picqer](https://picqer.com).
 composer require picqer/exact-php-client
 ```
 
-Requires PHP 7.4 or higher and Guzzle 7.15.2 or higher.
+Requires PHP 7.4 or higher and Guzzle 7 (7.15.2 or higher) or Guzzle 8.
 
 ## Quick start
 
@@ -523,7 +523,8 @@ Exact Online is unavailable for maintenance every day between 04:00 and 04:30 CE
 
 | Version | PHP | Guzzle |
 | --- | --- | --- |
-| 4.8 and higher | 7.4 or higher | 7.15.2 or higher |
+| 4.11 and higher | 7.4 or higher | 7.15.2 or higher, or 8 |
+| 4.8 – 4.10 | 7.4 or higher | 7.15.2 or higher |
 | 4.0 – 4.7 | 7.4 or higher | 6 or 7 |
 | 3.x | 7.2 or higher | 6 or 7 |
 | 1.x | | 3 |
@@ -531,6 +532,7 @@ Exact Online is unavailable for maintenance every day between 04:00 and 04:30 CE
 Changes that can affect your code are listed under "Behaviour changes" in the [release notes](https://github.com/picqer/exact-php-client/releases). For example:
 - **4.7:** lazy loading and `download()` throw an `ApiException` instead of failing silently or throwing Guzzle exceptions.
 - **4.8:** Guzzle 7.15.2 or higher is required.
+- **4.11:** Guzzle 8 is supported, so `composer update` can install it. Guzzle 8 only accepts strings as header values, so headers passed to `filter()` or `first()` must be strings.
 
 ## Contributing
 

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-`picqer/exact-php-client` is a PHP library (PHP >= 7.4, Guzzle 7; see `composer.json` for the minimum version) that acts as an API client for the Exact Online REST API. It is open source and widely used, so avoid breaking changes to public behavior. Entity classes mirror Exact's own naming and conventions, so the Exact API reference is the source of truth for endpoints and field names.
+`picqer/exact-php-client` is a PHP library (PHP >= 7.4, Guzzle 7 or 8; see `composer.json` for the minimum version) that acts as an API client for the Exact Online REST API. It is open source and widely used, so avoid breaking changes to public behavior. Entity classes mirror Exact's own naming and conventions, so the Exact API reference is the source of truth for endpoints and field names.
 
 - Resource overview: https://start.exactonline.nl/docs/HlpRestAPIResources.aspx?SourceAction=10
 - Resource detail pages: `https://start.exactonline.nl/docs/HlpRestAPIResourcesDetails.aspx?name={Service}{Resource}` (for example, `LogisticsItems` or `SyncLogisticsItems`). Each entity's `@see` tag links to its page.
@@ -20,7 +20,7 @@ vendor/bin/phpstan                                   # static analysis (level 5,
 vendor/bin/phpstan --generate-baseline phpstan-baseline.neon   # regenerate baseline
 ```
 
-CI runs phpunit on PHP 7.4 through 8.5 on pushes and pull requests, plus a `--prefer-lowest` run on PHP 7.4 and 8.5 so the minimum dependency versions are tested. phpstan runs on PHP 7.4 for pull requests. The `PHP x.y` jobs and `Static analysis` are required status checks on `main`, so don't rename them without updating the branch protection. Keep code compatible with PHP 7.4: no enums, readonly properties, constructor promotion, union types or `never`/`mixed` return types (use a `@return never` docblock instead). StyleCI applies the `recommended` preset plus `concat_with_spaces` and `not_operator_with_successor_space` (`! $foo`).
+CI runs phpunit on PHP 7.4 through 8.5 on pushes and pull requests, plus a `--prefer-lowest` run on PHP 7.4 and 8.5 so the minimum dependency versions are tested. The highest-dependency jobs install Guzzle 8; extra jobs on PHP 7.4 and 8.5 pin Guzzle 7, and one `--prefer-lowest` job on PHP 8.5 tests the lowest Guzzle 8. phpstan runs on PHP 7.4 for pull requests. The `PHP x.y` jobs and `Static analysis` are required status checks on `main`, so don't rename them without updating the branch protection. Keep code compatible with PHP 7.4: no enums, readonly properties, constructor promotion, union types or `never`/`mixed` return types (use a `@return never` docblock instead). StyleCI applies the `recommended` preset plus `concat_with_spaces` and `not_operator_with_successor_space` (`! $foo`).
 
 ## Releases
 
