@@ -13,13 +13,14 @@ use PHPUnit\Framework\TestCase;
 use Picqer\Financials\Exact\ApiException;
 use Picqer\Financials\Exact\Connection;
 use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\ResponseInterface;
 
 class AuthenticationTest extends TestCase
 {
     private const TOKEN_URL = 'https://start.exactonline.nl/api/oauth2/token';
 
     /**
-     * @var array<int, array{request: RequestInterface}>
+     * @var array<int, array{request: RequestInterface, response: ResponseInterface|null, error: mixed, options: array<mixed>}>
      */
     private array $history = [];
 
